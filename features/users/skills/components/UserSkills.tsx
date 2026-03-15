@@ -15,6 +15,7 @@ import { useDeleteProfileSkill } from "../api/deleteProfileSkill";
 import { SkillDialog, SkillFormState } from "./SkillsDialog";
 import { UserSkillsUI, GroupedSkill } from "./UserSkillsUI";
 import { Preloader } from "@/components/ui/Preloader";
+import { ConfirmDialog } from "@/features/shared/components/ConfirmDialog";
 
 export const UserSkills = ({ userId }: { userId: string }) => {
   const currentUserId = getUserIdFromToken()?.toString() ?? null;
@@ -40,6 +41,7 @@ export const UserSkills = ({ userId }: { userId: string }) => {
     undefined,
   );
   const [isDeleteMode, setIsDeleteMode] = useState(false);
+  const [skillToDelete, setSkillToDelete] = useState<string | null>(null);
   const EMPTY_PROFILE_SKILLS: ProfileSkill[] = [];
   const EMPTY_SKILLS: Skill[] = [];
   const EMPTY_CATEGORIES: SkillCategory[] = [];
@@ -180,7 +182,7 @@ export const UserSkills = ({ userId }: { userId: string }) => {
         onAdd={handleOpenAdd}
         onToggleDeleteMode={() => setIsDeleteMode((prev) => !prev)}
         onUpdate={handleOpenUpdate}
-        onDelete={handleDelete}
+        onDelete={setSkillToDelete}
         getMasteryStyles={getMasteryStyles}
       />
 
@@ -195,6 +197,22 @@ export const UserSkills = ({ userId }: { userId: string }) => {
           onSubmit={handleSubmit}
         />
       )}
+
+      <ConfirmDialog
+        title="Delete skill"
+        description="Are you sure you want to delete this skill?"
+        open={!!skillToDelete}
+        onOpenChange={(open) => {
+          if (!open) {
+            setSkillToDelete(null);
+          }
+        }}
+        onConfirm={() => {
+          if (!skillToDelete) return;
+          handleDelete(skillToDelete);
+          setSkillToDelete(null);
+        }}
+      />
     </>
   );
 };

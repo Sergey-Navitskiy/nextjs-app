@@ -104,10 +104,10 @@ export const UserProfileForm = ({
 
       <div className="mt-6 text-center">
         <div className="text-[22px] font-semibold text-foreground leading-tight">
-          {fullName || "—"}
+          {fullName || "-"}
         </div>
         <div className="mt-1 text-sm text-muted-foreground">
-          {userEmail || "—"}
+          {userEmail || "-"}
         </div>
         {memberSince && (
           <div className="mt-2 text-xs text-muted-foreground">

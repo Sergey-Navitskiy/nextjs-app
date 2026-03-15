@@ -94,25 +94,27 @@ export const LanguageDialog = ({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-[680px] border border-[#4F4F4F] bg-[#FFFFFF] p-0 text-black shadow-2xl [&>button]:hidden">
+      <DialogContent className="max-w-[680px] p-0 shadow-2xl [&>button]:hidden">
         <div className="px-8 pt-7 pb-8">
           <DialogHeader className="mb-8 flex flex-row items-start justify-between space-y-0">
-            <DialogTitle className="text-[22px] font-semibold text-black">
+            <DialogTitle className="text-[22px] font-semibold text-foreground">
               {mode === "add" ? "Add language" : "Update language"}
             </DialogTitle>
 
             <button
               type="button"
               onClick={() => onOpenChange(false)}
-              className="text-black/90 transition hover:text-black"
+              className="cursor-pointer text-muted-foreground transition-colors hover:text-foreground"
             >
-              <X className="h-8 w-8 cursor-pointer" />
+              <X className="h-8 w-8" />
             </button>
           </DialogHeader>
 
           <form onSubmit={handleSubmit} className="flex flex-col gap-8">
             <div className="flex flex-col gap-2">
-              <label className="text-[13px] text-[#BEBEBE]">Language</label>
+              <label className="text-[13px] text-muted-foreground">
+                Language
+              </label>
 
               <div className="relative">
                 <select
@@ -121,28 +123,32 @@ export const LanguageDialog = ({
                     setForm((prev) => ({ ...prev, name: e.target.value }))
                   }
                   disabled={mode === "update" || loading}
-                  className="h-[56px] w-full appearance-none border border-[#666666] bg-transparent px-4 pr-12 text-[18px] text-black outline-none disabled:cursor-not-allowed disabled:opacity-70 cursor-pointer"
+                  className="h-[56px] w-full cursor-pointer appearance-none border border-input bg-transparent px-4 pr-12 text-[18px] text-foreground outline-none disabled:cursor-not-allowed disabled:opacity-70"
                 >
-                  <option value="" disabled className="text-black">
+                  <option
+                    value=""
+                    disabled
+                    className="bg-background text-foreground"
+                  >
                     Select language
                   </option>
                   {availableLanguages.map((lang) => (
                     <option
                       key={lang.name}
                       value={lang.name}
-                      className="text-black"
+                      className="bg-background text-foreground"
                     >
                       {lang.name}
                     </option>
                   ))}
                 </select>
 
-                <ChevronDown className="pointer-events-none absolute top-1/2 right-4 h-5 w-5 -translate-y-1/2 text-[#8C8C8C]" />
+                <ChevronDown className="pointer-events-none absolute top-1/2 right-4 h-5 w-5 -translate-y-1/2 text-muted-foreground" />
               </div>
             </div>
 
             <div className="flex flex-col gap-2">
-              <label className="text-[13px] text-[#BEBEBE]">
+              <label className="text-[13px] text-muted-foreground">
                 Language proficiency
               </label>
 
@@ -156,23 +162,27 @@ export const LanguageDialog = ({
                     }))
                   }
                   disabled={loading}
-                  className="h-[56px] w-full appearance-none border border-[#666666] bg-transparent px-4 pr-12 text-[18px] text-black outline-none disabled:cursor-not-allowed disabled:opacity-70 cursor-pointer"
+                  className="h-[56px] w-full cursor-pointer appearance-none border border-input bg-transparent px-4 pr-12 text-[18px] text-foreground outline-none disabled:cursor-not-allowed disabled:opacity-70"
                 >
-                  <option value="" disabled className="text-black ">
+                  <option
+                    value=""
+                    disabled
+                    className="bg-background text-foreground"
+                  >
                     Select proficiency
                   </option>
                   {PROFICIENCY_LEVELS.map((level) => (
                     <option
                       key={level.value}
                       value={level.value}
-                      className="text-black"
+                      className="bg-background text-foreground"
                     >
                       {level.label}
                     </option>
                   ))}
                 </select>
 
-                <ChevronDown className="pointer-events-none absolute top-1/2 right-4 h-5 w-5 -translate-y-1/2 text-[#8C8C8C]" />
+                <ChevronDown className="pointer-events-none absolute top-1/2 right-4 h-5 w-5 -translate-y-1/2 text-muted-foreground" />
               </div>
             </div>
 
@@ -180,10 +190,10 @@ export const LanguageDialog = ({
               <div className="flex items-center justify-between gap-4">
                 <Button
                   type="button"
-                  variant="ghost"
+                  variant="outline"
                   onClick={() => onOpenChange(false)}
                   disabled={loading}
-                  className="h-[56px] flex-1 rounded-full border border-[#5A5A5A] bg-transparent text-[16px] font-semibold uppercase tracking-[0.04em] text-[#8F8F8F] hover:bg-transparent hover:text-black cursor-pointer disabled:cursor-not-allowed disabled:opacity-70"
+                  className="h-[56px] flex-1 rounded-full bg-transparent text-[16px] font-semibold uppercase tracking-[0.04em]"
                 >
                   Cancel
                 </Button>
