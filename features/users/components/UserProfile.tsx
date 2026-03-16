@@ -23,6 +23,7 @@ export const UserProfile = ({ userId }: { userId: string }) => {
   const posQ = useGetPositions();
 
   const [uploadAvatar, uploadAvatarState] = useUploadAvatar();
+  // Avatar upload is separate from the main form submit flow.
   const onUploadAvatar = async (file: File) => {
     if (file.size > 0.5 * 1024 * 1024) {
       alert("File is too large. Max 0.5MB");
@@ -71,6 +72,7 @@ export const UserProfile = ({ userId }: { userId: string }) => {
     positionId: user.position?.id ?? "",
   };
 
+  // Profile fields and org fields are updated through separate mutations.
   const onSubmit = async (values: UserProfileFormState) => {
     const profileChanged =
       values.first_name !== initialValues.first_name ||

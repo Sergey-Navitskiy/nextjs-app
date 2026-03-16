@@ -19,6 +19,7 @@ import { ConfirmDialog } from "@/features/shared/components/ConfirmDialog";
 
 export const UserSkills = ({ userId }: { userId: string }) => {
   const currentUserId = getUserIdFromToken()?.toString() ?? null;
+  // Skills are editable only by the profile owner.
   const readOnly = currentUserId !== userId;
 
   const {
@@ -51,6 +52,7 @@ export const UserSkills = ({ userId }: { userId: string }) => {
   const allSkills = skillsData?.skills ?? EMPTY_SKILLS;
   const categories = categoriesData?.skillCategories ?? EMPTY_CATEGORIES;
 
+  // Group skills by category to match the visual layout.
   const groupedSkills: GroupedSkill[] = useMemo(() => {
     return categories
       .map((category) => ({
@@ -104,6 +106,7 @@ export const UserSkills = ({ userId }: { userId: string }) => {
     if (readOnly) return;
 
     try {
+      // Reuse the same dialog for both create and update flows.
       if (dialogMode === "add") {
         await addSkill({
           variables: {
@@ -131,6 +134,7 @@ export const UserSkills = ({ userId }: { userId: string }) => {
     }
   };
 
+  // Mastery drives both the color and fill length of the progress bar.
   const getMasteryStyles = (mastery: string) => {
     switch (mastery) {
       case "Expert":

@@ -57,6 +57,7 @@ export const SkillDialog = ({
   }, [open, initialData]);
 
   const availableSkills = useMemo(() => {
+    // Prevent duplicates on add, but keep the current option on update.
     if (mode === "update") {
       return allSkills.filter((skill) => skill.name === initialData?.name);
     }
@@ -69,12 +70,14 @@ export const SkillDialog = ({
   const isChanged =
     form.name !== initialData?.name || form.mastery !== initialData?.mastery;
 
+  // Update mode requires a real change before submit becomes active.
   const isValid = form.name.trim() && form.mastery.trim();
   const disabled = loading || !isValid || (mode === "update" && !isChanged);
 
   const handleSkillChange = (name: string) => {
     const selectedSkill = allSkills.find((skill) => skill.name === name);
 
+    // Fill categoryId from the catalog so mutations get a complete payload.
     setForm((prev) => ({
       ...prev,
       name,

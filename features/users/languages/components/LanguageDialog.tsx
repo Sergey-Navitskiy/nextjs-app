@@ -62,6 +62,7 @@ export const LanguageDialog = ({
   }, [open, initialData]);
 
   const availableLanguages = useMemo(() => {
+    // Prevent duplicates on add, but keep the current option on update.
     if (mode === "update") {
       return allLanguages.filter((lang) => lang.name === initialData?.name);
     }
@@ -75,6 +76,7 @@ export const LanguageDialog = ({
     form.name !== initialData?.name ||
     form.proficiency !== initialData?.proficiency;
 
+  // Update mode requires a real change before submit becomes active.
   const isValid = form.name.trim() && form.proficiency.trim();
   const disabled = loading || !isValid || (mode === "update" && !isChanged);
 

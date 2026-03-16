@@ -21,6 +21,7 @@ export function useSortTable<T extends object>(
   };
 
   const processedData = useMemo(() => {
+    // Filter first, then sort the filtered subset locally.
     const filtered = data.filter((item) =>
       searchKeys.some((key) => {
         const value = item[key];

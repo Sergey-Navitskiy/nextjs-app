@@ -28,6 +28,7 @@ export const AvatarUploadBlock = ({
 
   const fallbackLetter = (fullName?.[0] || userEmail?.[0] || "U").toUpperCase();
 
+  // Validate early to avoid uploading unsupported files.
   const validateFile = (file: File) => {
     if (file.size > MAX_SIZE) {
       alert("File is too large. Max size is 500KB.");

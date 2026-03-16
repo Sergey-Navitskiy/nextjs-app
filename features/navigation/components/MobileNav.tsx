@@ -2,7 +2,6 @@ import { Button } from "@/components/ui/button";
 import { ChevronLeftIcon } from "lucide-react";
 import Link from "next/link";
 import { JSX } from "react/jsx-dev-runtime";
-import { ThemeToggle } from "@/features/navigation/components/ThemeToggle";
 
 interface MobileNavProps {
   navItems: { label: string; href: string; icon: JSX.Element }[];
@@ -29,7 +28,6 @@ export function MobileNav({ navItems, pathname, onLogout }: MobileNavProps) {
             </Link>
           );
         })}
-        <ThemeToggle />
         <Button
           variant="ghost"
           className="text-muted-foreground flex justify-start"

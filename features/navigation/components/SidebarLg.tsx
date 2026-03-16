@@ -14,7 +14,6 @@ import {
 } from "@/components/ui/sidebar";
 import { JSX } from "react/jsx-dev-runtime";
 import { Button } from "@/components/ui/button";
-import { ThemeToggle } from "@/features/navigation/components/ThemeToggle";
 
 type CurrentUser = {
   profile?: {
@@ -73,9 +72,6 @@ export function SidebarLg({
               </SidebarMenu>
             </SidebarContent>
             <SidebarFooter className="px-3 pb-3 flex flex-col gap-2">
-              <div className="px-3">
-                <ThemeToggle />
-              </div>
               <Link
                 href={profileHref}
                 className="flex items-center gap-3 rounded-xl px-3 py-2 hover:bg-muted transition-colors"

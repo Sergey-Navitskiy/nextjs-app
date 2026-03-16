@@ -18,6 +18,7 @@ import { ConfirmDialog } from "@/features/shared/components/ConfirmDialog";
 
 export const UserLanguages = ({ userId }: { userId: string }) => {
   const currentUserId = getUserIdFromToken()?.toString();
+  // Languages are editable only by the profile owner.
   const readOnly = currentUserId !== userId;
 
   const {
@@ -84,6 +85,7 @@ export const UserLanguages = ({ userId }: { userId: string }) => {
     if (readOnly) return;
 
     try {
+      // Reuse the same dialog for both create and update flows.
       if (dialogMode === "add") {
         await addLanguage({
           variables: {
@@ -109,6 +111,7 @@ export const UserLanguages = ({ userId }: { userId: string }) => {
     }
   };
 
+  // Proficiency controls the color accent shown in the list.
   const getProficiencyColor = (level: string) => {
     if (["A1", "A2"].includes(level)) return "text-[#F59E0B]";
     if (["B1", "B2"].includes(level)) return "text-[#22C55E]";

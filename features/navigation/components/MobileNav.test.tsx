@@ -1,10 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { MobileNav } from "./MobileNav";
 
-jest.mock("@/features/navigation/components/ThemeToggle", () => ({
-  ThemeToggle: () => <div data-testid="theme-toggle">ThemeToggle</div>,
-}));
-
 jest.mock("next/link", () => {
   type MockLinkProps = {
     children: React.ReactNode;
@@ -45,7 +41,6 @@ describe("MobileNav", () => {
 
     expect(screen.getByText("Users")).toBeInTheDocument();
     expect(screen.getByText("Languages")).toBeInTheDocument();
-    expect(screen.getByTestId("theme-toggle")).toBeInTheDocument();
   });
 
   test("renders correct links", () => {
