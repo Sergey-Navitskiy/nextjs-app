@@ -113,7 +113,7 @@ export const AllProjectsTable = ({
                 {project.roles?.map((role, index) => (
                   <p
                     key={`${role}-${index}`}
-                    className="bg-gray-200 px-2 py-1 rounded-full"
+                    className="bg-foreground/10 px-2 py-1 rounded-full"
                   >
                     {role}
                   </p>

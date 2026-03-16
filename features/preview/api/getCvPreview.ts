@@ -33,6 +33,7 @@ export interface GetCvPreviewResponse {
       id: string;
       position_name: string;
       profile: {
+        id: string;
         full_name?: string;
       };
     };
@@ -64,6 +65,7 @@ const GET_CV_PREVIEW = gql`
         id
         position_name
         profile {
+          id
           full_name
         }
       }

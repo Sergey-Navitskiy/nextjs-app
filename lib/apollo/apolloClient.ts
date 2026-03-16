@@ -8,7 +8,7 @@ import { authLink } from "@/lib/apollo/links/authLink";
 import { httpLink } from "@/lib/apollo/links/httpLink";
 
 export const apolloClient = new ApolloClient({
-  link: ApolloLink.from([errorLink, authLink, httpLink]),
+  link: ApolloLink.from([authLink, errorLink, httpLink]),
   cache: new InMemoryCache(),
   defaultOptions: {
     watchQuery: {
