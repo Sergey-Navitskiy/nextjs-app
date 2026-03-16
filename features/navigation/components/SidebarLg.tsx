@@ -104,7 +104,7 @@ export function SidebarLg({
                 className="text-muted-foreground flex justify-start"
                 onClick={onLogout}
               >
-                <ChevronLeftIcon />
+                <ChevronLeftIcon className="ml-2" />
               </Button>
             </SidebarFooter>
           </Sidebar>
