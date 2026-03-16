@@ -49,7 +49,7 @@ export const ThemeToggle = () => {
       type="button"
       variant="outline"
       size="icon"
-      className="size-12 rounded-full"
+      className="size-8 rounded-full"
       onClick={handleToggle}
       aria-label="Toggle theme"
       title="Toggle theme"
