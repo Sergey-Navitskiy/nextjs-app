@@ -46,15 +46,13 @@ export const UsersList = () => {
     <>
       <Preloader loading={loading} />
       <CvsTableToolbar value={search} onChange={setSearch} />
-      <div className="mt-4">
-        <UsersTable
-          rows={processedData}
-          sortBy={sortBy}
-          sortOrder={sortOrder}
-          onSort={handleSort}
-          onRowClick={(id) => router.push(`/users/${id}/profile`)}
-        />
-      </div>
+      <UsersTable
+        rows={processedData}
+        sortBy={sortBy}
+        sortOrder={sortOrder}
+        onSort={handleSort}
+        onRowClick={(id) => router.push(`/users/${id}/profile`)}
+      />
     </>
   );
 };
