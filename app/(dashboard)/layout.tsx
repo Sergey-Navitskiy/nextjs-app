@@ -30,14 +30,12 @@ export default function MainLayout({
   return (
     <div className="flex flex-col lg:flex-row h-screen w-screen">
       <AppSidebar />
-      <div className="flex-1 px-6 py-4">
-        <div className="flex flex-col gap-2">
-          <div className="flex items-start justify-between gap-4">
+      <div className="flex-1 px-6 py-2">
+        <div className="flex flex-col gap-2 relative">
+          <header className="flex items-center justify-between">
             <Breadcrumbs />
-            <div className="shrink-0">
-              <ThemeToggle />
-            </div>
-          </div>
+            <ThemeToggle />
+          </header>
           {children}
         </div>
       </div>
