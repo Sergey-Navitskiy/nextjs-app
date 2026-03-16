@@ -85,7 +85,7 @@ export function SidebarLg({
                     alt="User avatar"
                   />
                 ) : (
-                  <div className="w-8 h-8 rounded-full bg-gray-300 flex items-center justify-center text-xs font-semibold text-gray-700">
+                  <div className="flex h-8 w-8 items-center justify-center rounded-full bg-muted text-xs font-semibold text-foreground">
                     {fullName?.[0]?.toUpperCase() ?? "U"}
                   </div>
                 )}

@@ -1,4 +1,5 @@
 import { AppSidebar } from "@/features/navigation/components/AppSidebar";
+import { ThemeToggle } from "@/features/navigation/components/ThemeToggle";
 import { Breadcrumbs } from "@/features/shared/components/BreadCrumbs";
 import type { Metadata } from "next";
 
@@ -31,7 +32,12 @@ export default function MainLayout({
       <AppSidebar />
       <div className="flex-1 px-6 py-4">
         <div className="flex flex-col gap-2">
-          <Breadcrumbs />
+          <div className="flex items-start justify-between gap-4">
+            <Breadcrumbs />
+            <div className="shrink-0">
+              <ThemeToggle />
+            </div>
+          </div>
           {children}
         </div>
       </div>

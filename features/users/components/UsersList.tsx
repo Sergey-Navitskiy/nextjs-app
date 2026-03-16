@@ -13,6 +13,7 @@ export const UsersList = () => {
   const router = useRouter();
   const { data, loading, error } = useGetUsers();
 
+  // Normalize the API response into the table row shape once.
   const rows: UserRow[] = useMemo(() => {
     return (
       data?.users.map((user) => {
@@ -34,6 +35,7 @@ export const UsersList = () => {
     );
   }, [data]);
 
+  // Search and sorting are applied in memory on the mapped rows.
   const { processedData, search, setSearch, sortBy, sortOrder, handleSort } =
     useSortTable(rows, "firstName", ["fullName"]);
 

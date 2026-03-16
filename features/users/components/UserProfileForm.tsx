@@ -58,6 +58,7 @@ export const UserProfileForm = ({
 }: Props) => {
   const [form, setForm] = useState<UserProfileFormState>(initialValues);
 
+  // Keep local form state in sync after a refetch or user switch.
   useEffect(() => {
     setForm(initialValues);
   }, [initialValues]);
@@ -71,6 +72,7 @@ export const UserProfileForm = ({
     );
   }, [form, initialValues]);
 
+  // Submit stays disabled until the form is editable, changed, and valid.
   const isValid = Boolean(form.first_name.trim() && form.last_name.trim());
   const disabled = readOnly || loading || !isChanged || !isValid;
 
@@ -104,10 +106,10 @@ export const UserProfileForm = ({
 
       <div className="mt-6 text-center">
         <div className="text-[22px] font-semibold text-foreground leading-tight">
-          {fullName || "—"}
+          {fullName || "-"}
         </div>
         <div className="mt-1 text-sm text-muted-foreground">
-          {userEmail || "—"}
+          {userEmail || "-"}
         </div>
         {memberSince && (
           <div className="mt-2 text-xs text-muted-foreground">

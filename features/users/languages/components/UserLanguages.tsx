@@ -14,9 +14,11 @@ import { useUpdateProfileLanguage } from "../api/updateProfileLanguage";
 import { useDeleteProfileLanguage } from "../api/deleteProfileLanguage";
 import { LanguageDialog, LanguageFormState } from "./LanguageDialog";
 import { getUserIdFromToken } from "@/helpers/getUserIdFromToken";
+import { ConfirmDialog } from "@/features/shared/components/ConfirmDialog";
 
 export const UserLanguages = ({ userId }: { userId: string }) => {
   const currentUserId = getUserIdFromToken()?.toString();
+  // Languages are editable only by the profile owner.
   const readOnly = currentUserId !== userId;
 
   const {
@@ -37,6 +39,7 @@ export const UserLanguages = ({ userId }: { userId: string }) => {
     undefined,
   );
   const [isDeleteMode, setIsDeleteMode] = useState(false);
+  const [languageToDelete, setLanguageToDelete] = useState<string | null>(null);
 
   const loading = profileLoading || langsLoading;
   const userLanguages = profileData?.profile?.languages || [];
@@ -82,6 +85,7 @@ export const UserLanguages = ({ userId }: { userId: string }) => {
     if (readOnly) return;
 
     try {
+      // Reuse the same dialog for both create and update flows.
       if (dialogMode === "add") {
         await addLanguage({
           variables: {
@@ -107,6 +111,7 @@ export const UserLanguages = ({ userId }: { userId: string }) => {
     }
   };
 
+  // Proficiency controls the color accent shown in the list.
   const getProficiencyColor = (level: string) => {
     if (["A1", "A2"].includes(level)) return "text-[#F59E0B]";
     if (["B1", "B2"].includes(level)) return "text-[#22C55E]";
@@ -172,7 +177,7 @@ export const UserLanguages = ({ userId }: { userId: string }) => {
                     type="button"
                     onClick={(e) => {
                       e.stopPropagation();
-                      handleDelete(lang.name);
+                      setLanguageToDelete(lang.name);
                     }}
                     className="ml-1 text-red-500 transition-colors hover:text-red-400"
                   >
@@ -196,6 +201,22 @@ export const UserLanguages = ({ userId }: { userId: string }) => {
           onSubmit={handleSubmit}
         />
       )}
+
+      <ConfirmDialog
+        title="Delete language"
+        description="Are you sure you want to delete this language?"
+        open={!!languageToDelete}
+        onOpenChange={(open) => {
+          if (!open) {
+            setLanguageToDelete(null);
+          }
+        }}
+        onConfirm={() => {
+          if (!languageToDelete) return;
+          handleDelete(languageToDelete);
+          setLanguageToDelete(null);
+        }}
+      />
     </>
   );
 };

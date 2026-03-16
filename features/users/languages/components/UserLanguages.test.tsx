@@ -28,6 +28,15 @@ jest.mock("../api/deleteProfileLanguage", () => ({
 jest.mock("@/components/ui/Preloader", () => ({
   Preloader: () => <div>Loading...</div>,
 }));
+jest.mock("@/features/shared/components/ConfirmDialog", () => ({
+  ConfirmDialog: (props: {
+    open: boolean;
+    onConfirm: () => void;
+  }) =>
+    props.open ? (
+      <button onClick={props.onConfirm}>confirm-language-delete</button>
+    ) : null,
+}));
 jest.mock("./LanguageDialog", () => ({
   LanguageDialog: (props: {
     open: boolean;
@@ -151,6 +160,7 @@ describe("UserLanguages", () => {
     fireEvent.click(screen.getByText("Remove languages"));
     const buttons = screen.getAllByRole("button");
     fireEvent.click(buttons[2]);
+    fireEvent.click(screen.getByText("confirm-language-delete"));
 
     await waitFor(() => {
       expect(mockDeleteLanguage).toHaveBeenCalledWith({

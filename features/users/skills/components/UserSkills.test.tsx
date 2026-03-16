@@ -32,6 +32,15 @@ jest.mock("../api/deleteProfileSkill", () => ({
 jest.mock("@/components/ui/Preloader", () => ({
   Preloader: () => <div>Loading...</div>,
 }));
+jest.mock("@/features/shared/components/ConfirmDialog", () => ({
+  ConfirmDialog: (props: {
+    open: boolean;
+    onConfirm: () => void;
+  }) =>
+    props.open ? (
+      <button onClick={props.onConfirm}>confirm-skill-delete</button>
+    ) : null,
+}));
 jest.mock("./UserSkillsUI", () => ({
   UserSkillsUI: (props: {
     groupedSkills: unknown[];
@@ -210,6 +219,7 @@ describe("UserSkills", () => {
     render(<UserSkills userId="123" />);
 
     fireEvent.click(screen.getByText("delete-skill"));
+    fireEvent.click(screen.getByText("confirm-skill-delete"));
 
     await waitFor(() => {
       expect(mockDeleteSkill).toHaveBeenCalledWith({

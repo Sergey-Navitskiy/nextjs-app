@@ -20,6 +20,7 @@ jest.mock("next/link", () => {
 });
 
 describe("MobileNav", () => {
+  const onLogout = jest.fn();
   const navItems = [
     {
       label: "Users",
@@ -34,14 +35,18 @@ describe("MobileNav", () => {
   ];
 
   test("renders navigation items", () => {
-    render(<MobileNav navItems={navItems} pathname="/users" />);
+    render(
+      <MobileNav navItems={navItems} pathname="/users" onLogout={onLogout} />,
+    );
 
     expect(screen.getByText("Users")).toBeInTheDocument();
     expect(screen.getByText("Languages")).toBeInTheDocument();
   });
 
   test("renders correct links", () => {
-    render(<MobileNav navItems={navItems} pathname="/users" />);
+    render(
+      <MobileNav navItems={navItems} pathname="/users" onLogout={onLogout} />,
+    );
 
     const usersLink = screen.getByText("Users").closest("a");
     const languagesLink = screen.getByText("Languages").closest("a");
@@ -51,10 +56,16 @@ describe("MobileNav", () => {
   });
 
   test("applies active class to current route", () => {
-    render(<MobileNav navItems={navItems} pathname="/languages" />);
+    render(
+      <MobileNav
+        navItems={navItems}
+        pathname="/languages"
+        onLogout={onLogout}
+      />,
+    );
 
     const activeLink = screen.getByText("Languages").closest("a");
 
-    expect(activeLink?.className).toContain("bg-gray-200");
+    expect(activeLink?.className).toContain("bg-background");
   });
 });
